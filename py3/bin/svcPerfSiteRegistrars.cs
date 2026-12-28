@@ -161,6 +161,9 @@ Container_RegFPs = containerRegfps.Container_RegFPs # exec/eval-ed as __main__.C
 
 ####+END:
 
+# As the performer (svcSiteRegistrars), perform only the registrars' own commands.
+cs.rpyc.perfCsuList = ['bisos.siteRegistrars.perfSiteRegBox', 'bisos.siteRegistrars.perfSiteRegContainer']
+
 
 ####+BEGIN: blee:bxPanel:foldingSection :outLevel 0 :sep nil :title "CmndSvcs" :anchor ""  :extraInfo "Command Services Section"
 """ #+begin_org

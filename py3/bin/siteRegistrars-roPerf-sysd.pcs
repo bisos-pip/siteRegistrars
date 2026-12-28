@@ -2,8 +2,9 @@
 
 ####+BEGIN: b:prog:file/particulars :authors ("./inserts/authors-mb.org")
 """ #+begin_org
-* *[[elisp:(org-cycle)][| Particulars |]]* :: Authors, version
-** This File: /bisos/git/auth/bxRepos/bisos-pip/binsprep/py3/bin/exmpl-func-binsPrep.cs
+* *[[elisp:(org-cycle)][| Particulars |]]* :: This File, Authors, version
+** This File: /bisos/git/auth/bxRepos/bisos-pip/siteRegistrars/py3/bin/siteRegistrars-roPerf-sysd.pcs
+** File True Name: /bisos/git/auth/bxRepos/bisos-pip/siteRegistrars/py3/bin/siteRegistrars-roPerf-sysd.pcs
 ** Authors: Mohsen BANAN, http://mohsen.banan.1.byname.net/contact
 #+end_org """
 ####+END:
@@ -13,14 +14,22 @@
 * Overview and Relevant Pointers
 #+end_org """
 
-from bisos.debian import systemdSeed
+from bisos.debian import systemd_seedInfo
+from bisos.debian import systemd_seed as systemd_seed  # noqa
 from bisos.basics import pathPlus
 
 def sysdUnitFileFunc() -> str | None:
-    """Produce the unit file as a string. execPath can be different for testing vs stationable."""
+    """Produce the unit file as a string. execPath can be different for testing vs stationable.
+In situations where there is #! /bin/env python, just using execPath wont work, hence pyExecPath
+    """
 
     if ( execPath := pathPlus.whichBinPath("svcPerfSiteRegistrars.cs",)
     ) is None: return None
+
+    if ( pythonPath := pathPlus.whichBinPath("python",)
+    ) is None: return None
+
+    pyExecPath = f"{pythonPath} {execPath}"
 
     templateStr = f"""
 [Unit]
@@ -28,7 +37,7 @@ Description=Site Registrar Service
 Documentation=man:siteRegistrar(1)
 
 [Service]
-ExecStart={execPath} -v 1 --callTrackings monitor+ --callTrackings invoke+  --svcName="svcSiteRegistrars"  -i csPerformer
+ExecStart={pyExecPath} -v 20 --svcName="svcSiteRegistrars" -i csPerformer
 Restart=always
 RestartSec=60
 
@@ -37,11 +46,8 @@ WantedBy=default.target
 """
     return templateStr
 
-
-systemdSeed.setup(
+systemd_seedInfo.setup(
     seedType="sysdSysUnit",  # or sysdUserUnit
     sysdUnitName="siteRegistrars",
     sysdUnitFileFunc=sysdUnitFileFunc,
 )
-
-# systemdSeed.plantWithWhich("seedSystemd.cs")

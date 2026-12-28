@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 
 """ #+begin_org
-* ~[Summary]~ :: A =CmndSvc= for running the equivalent of facter in py and remotely with rpyc.
+* ~[Summary]~ :: A =CmndSvc= that assembles the site registrars: the performer's SAP or the invokers', by Materializer.
 #+end_org """
 
 ####+BEGIN: b:py3:cs:file/dblockControls :classification "cs-mu"
@@ -28,8 +28,9 @@
 
 ####+BEGIN: b:prog:file/particulars :authors ("./inserts/authors-mb.org")
 """ #+begin_org
-* *[[elisp:(org-cycle)][| Particulars |]]* :: Authors, version
-** This File: /l/pip/siteRegistrars/py3/bin/siteRegistrars-assemble.cs
+* *[[elisp:(org-cycle)][| Particulars |]]* :: This File, Authors, version
+** This File: /bisos/git/auth/bxRepos/bisos-pip/siteRegistrars/py3/bin/siteRegistrars-assemble.cs
+** File True Name: /bisos/git/auth/bxRepos/bisos-pip/siteRegistrars/py3/bin/siteRegistrars-assemble.cs
 ** Authors: Mohsen BANAN, http://mohsen.banan.1.byname.net/contact
 #+end_org """
 ####+END:
@@ -38,11 +39,10 @@
 """ #+begin_org
 * *[[elisp:(org-cycle)][| Particulars-csInfo |]]*
 #+end_org """
-import typing
-csInfo: typing.Dict[str, typing.Any] = { 'moduleName': ['facter-active'], }
-csInfo['version'] = '202409222627'
+if 'csInfo' not in globals(): import typing ; csInfo: typing.Dict[str, typing.Any] = { 'moduleName': ['loadAs'], }
+csInfo['version'] = '202612281703'
 csInfo['status']  = 'inUse'
-csInfo['panel'] = 'facter-active-Panel.org'
+csInfo['panel'] = 'siteRegistrars-assemble-Panel.org'
 csInfo['groupingType'] = 'IcmGroupingType-pkged'
 csInfo['cmndParts'] = 'IcmCmndParts[common] IcmCmndParts[param]'
 ####+END:
@@ -50,8 +50,10 @@ csInfo['cmndParts'] = 'IcmCmndParts[common] IcmCmndParts[param]'
 """ #+begin_org
 * [[elisp:(org-cycle)][| ~Description~ |]] :: [[file:/bisos/git/auth/bxRepos/blee-binders/bisos-core/PyFwrk/bisos-pip/bisos.cs/_nodeBase_/fullUsagePanel-en.org][BISOS CmndSvcs Panel]]   [[elisp:(org-cycle)][| ]]
 
-This a =CmndSvc= for running the equivalent of facter in py and remotely with rpyc.
-With BISOS, it is used in CMDB remotely.
+The assemble of siteRegistrars-cbs.pcs. Its fullUpdate takes the Materializer (the branch of the CBM
+tree): site makes the performer's SAP (svcPerfSiteRegistrars.cs, bound by cbaMaterializer.rpycPerfBinding);
+collective makes the invokers' SAP from the site's registrars/*/inv.fps and, on Generic-Public, registers
+this platform with the registrar of the dummy site (bro_rawBisosSite). verify checks either variant.
 
 ** Status: In use with BISOS
 ** /[[elisp:(org-cycle)][| Planned Improvements |]]/ :
@@ -88,6 +90,8 @@ from bisos.capability import cba_assemble
 
 cba_assemble.cbaAssemble.assemblerType = "roPerfCs+DataBpos"
 
+from bisos.platform import platformBxo
+
 """ #+begin_org
 *  _[[elisp:(blee:menu-sel:outline:popupMenu)][±]]_ _[[elisp:(blee:menu-sel:navigation:popupMenu)][Ξ]]_ [[elisp:(outline-show-branches+toggle)][|=]] [[elisp:(bx:orgm:indirectBufOther)][|>]] *[[elisp:(blee:ppmm:org-mode-toggle)][|N]]*  CsFrmWrk   [[elisp:(outline-show-subtree+toggle)][||]] ~csuList emacs-list Specifications~  [[elisp:(blee:org:code-block/above-run)][ /Eval Below/ ]] [[elisp:(org-cycle)][| ]]
 #+BEGIN_SRC emacs-lisp
@@ -95,25 +99,25 @@ cba_assemble.cbaAssemble.assemblerType = "roPerfCs+DataBpos"
   (list
    "bisos.b.cs.ro"
    "bisos.csPlayer.bleep"
-   ;; "bisos.facter.facter_csu"
    "bisos.banna.bannaPortNu"
+   "bisos.capability.cbaMaterializer"
  ))
 #+END_SRC
 #+RESULTS:
-| bisos.b.cs.ro | bisos.csPlayer.bleep | bisos.banna.bannaPortNu |
+| bisos.b.cs.ro | bisos.csPlayer.bleep | bisos.banna.bannaPortNu | bisos.capability.cbaMaterializer |
 #+end_org """
 
 ####+BEGIN: b:py3:cs:framework/csuListProc :pyImports t :csuImports t :csuParams t :csmuParams nil
 """ #+begin_org
-*  _[[elisp:(blee:menu-sel:outline:popupMenu)][±]]_ _[[elisp:(blee:menu-sel:navigation:popupMenu)][Ξ]]_ [[elisp:(outline-show-branches+toggle)][|=]] [[elisp:(bx:orgm:indirectBufOther)][|>]] *[[elisp:(blee:ppmm:org-mode-toggle)][|N]]*  CsFrmWrk   [[elisp:(outline-show-subtree+toggle)][||]] =Process CSU List= with /3/ in csuList pyImports=t csuImports=t csuParams=t
+*  _[[elisp:(blee:menu-sel:outline:popupMenu)][±]]_ _[[elisp:(blee:menu-sel:navigation:popupMenu)][Ξ]]_ [[elisp:(outline-show-branches+toggle)][|=]] [[elisp:(bx:orgm:indirectBufOther)][|>]] *[[elisp:(blee:ppmm:org-mode-toggle)][|N]]*  CsFrmWrk   [[elisp:(outline-show-subtree+toggle)][||]] ~Process CSU List~ with /4/ in csuList pyImports=t csuImports=t csuParams=t
 #+end_org """
 
 from bisos.b.cs import ro
 from bisos.csPlayer import bleep
 from bisos.banna import bannaPortNu
+from bisos.capability import cbaMaterializer
 
-
-csuList = [ 'bisos.b.cs.ro', 'bisos.csPlayer.bleep', 'bisos.banna.bannaPortNu', ]
+csuList = [ 'bisos.b.cs.ro', 'bisos.csPlayer.bleep', 'bisos.banna.bannaPortNu', 'bisos.capability.cbaMaterializer', ]
 
 g_importedCmndsModules = cs.csuList_importedModules(csuList)
 
@@ -160,111 +164,118 @@ class examples(cs.Cmnd):
             return failed(cmndOutcome)
 ####+END:
         self.cmndDocStr(f""" #+begin_org
-***** [[elisp:(org-cycle)][| *CmndDesc:* | ]]  Conventional top level example.
+** [[elisp:(org-cycle)][| *CmndDesc:* | ]]  Conventional top level example.
         #+end_org """)
 
         cs.examples.myName(cs.G.icmMyName(), cs.G.icmMyFullName())
         cs.examples.commonBrief()
 
-        # od = collections.OrderedDict
+        od = collections.OrderedDict
         cmnd = cs.examples.cmndEnter
-        # literal = cs.examples.execInsert
 
-        cs.examples.menuChapter('=Activation Commands=')
-        cmnd('bposActivation', comment=" # BPOs Activate")
-        cmnd('roPerfSapCreate', comment=" # Remote Operations Performer SAP Create")
+        site = "bro_rawBisosPlatform:site/rpyc"
+        collective = "bro_rawBisosPlatform:collective/rpyc"
 
-        cs.examples.menuChapter('=Full Update=')
-        cmnd('fullUpdate', comment=" # Create Performer SAP / Activate BPOs")
+        cs.examples.menuChapter('=Performer (Materializer site)=')
+        cmnd('roPerfSapCreate', pars=od([('materializer', site)]), comment=" # The performer's SAP: its binding")
+        cmnd('fullUpdate', pars=od([('materializer', site)]), comment=" # The performer's SAP")
+        cmnd('verify', pars=od([('materializer', site)]), comment=" # The unit, and where it listens")
+
+        cs.examples.menuChapter('=Invokers (Materializer collective)=')
+        cmnd('roInvSapCreate', comment=" # The invokers' SAP, from the site's registrars/*/inv.fps")
+        cmnd('selfRegister', comment=" # Register this box and container (Generic-Public: the dummy site)")
+        cmnd('fullUpdate', pars=od([('materializer', collective)]), comment=" # Invoker SAP; Generic-Public: selfRegister")
+        cmnd('verify', pars=od([('materializer', collective)]), comment=" # The registrar answers; this box is found")
 
         return(cmndOutcome)
 
-####+BEGIN: b:py3:cs:cmnd/classHead :cmndName "fullUpdate" :comment "" :extent "verify" :ro "cli" :parsMand "" :parsOpt "" :argsMin 0 :argsMax 0 :pyInv ""
+####+BEGIN: b:py3:cs:cmnd/classHead :cmndName "fullUpdate" :comment "" :extent "verify" :ro "cli" :parsMand "" :parsOpt "materializer" :argsMin 0 :argsMax 0 :pyInv ""
 """ #+begin_org
-*  _[[elisp:(blee:menu-sel:outline:popupMenu)][±]]_ _[[elisp:(blee:menu-sel:navigation:popupMenu)][Ξ]]_ [[elisp:(outline-show-branches+toggle)][|=]] [[elisp:(bx:orgm:indirectBufOther)][|>]] *[[elisp:(blee:ppmm:org-mode-toggle)][|N]]*  CmndSvc-   [[elisp:(outline-show-subtree+toggle)][||]] <<fullUpdate>>  =verify= ro=cli   [[elisp:(org-cycle)][| ]]
+*  _[[elisp:(blee:menu-sel:outline:popupMenu)][±]]_ _[[elisp:(blee:menu-sel:navigation:popupMenu)][Ξ]]_ [[elisp:(outline-show-branches+toggle)][|=]] [[elisp:(bx:orgm:indirectBufOther)][|>]] *[[elisp:(blee:ppmm:org-mode-toggle)][|N]]*  CmndSvc-   [[elisp:(outline-show-subtree+toggle)][||]] <<fullUpdate>>  =verify= parsOpt=materializer ro=cli   [[elisp:(org-cycle)][| ]]
 #+end_org """
 class fullUpdate(cs.Cmnd):
     cmndParamsMandatory = [ ]
-    cmndParamsOptional = [ ]
+    cmndParamsOptional = [ 'materializer', ]
     cmndArgsLen = {'Min': 0, 'Max': 0,}
 
     @cs.track(fnLoc=True, fnEntry=True, fnExit=True)
     def cmnd(self,
              rtInv: cs.RtInvoker,
              cmndOutcome: b.op.Outcome,
+             materializer: typing.Optional[str]=None,  # Cs Optional Param
     ) -> b.op.Outcome:
 
         failed = b_io.eh.badOutcome
-        callParamsDict = {}
+        callParamsDict = {'materializer': materializer, }
         if self.invocationValidate(rtInv, cmndOutcome, callParamsDict, None).isProblematic():
             return failed(cmndOutcome)
+        materializer = csParam.mappedValue('materializer', materializer)
 ####+END:
         if self.cmndDocStr(f""" #+begin_org
-** [[elisp:(org-cycle)][| *CmndDesc:* | ]]  A starting point command.
+** [[elisp:(org-cycle)][| *CmndDesc:* | ]]  The variant of the Materializer (cbaMaterializer): site, the performer's SAP;
+collective, the invokers' SAP and, on Generic-Public (the dummy site), this platform's registration.
+On a sited platform registration belongs to its Reg-Platform stage, not to this CBS.
         #+end_org """): return(cmndOutcome)
 
-        self.captureRunStr(""" #+begin_org
-#+begin_src sh :results output :session shared
-  siteRegistrars-assemble.cs -i fullUpdate
-#+end_src
-#+RESULTS:
-#+begin_example
-#+end_example
-        #+end_org """)
+        realm = cbaMaterializer.realmOf(materializer)
+        if realm == "site":
+            if roPerfSapCreate().pyWCmnd(cmndOutcome, materializer=materializer).isProblematic():
+                return failed(cmndOutcome)
+        elif realm == "collective":
+            if roInvSapCreate().pyWCmnd(cmndOutcome).isProblematic():
+                return failed(cmndOutcome)
+            if platformBxo.character()['kind'] == "Generic-Public":
+                if selfRegister().pyWCmnd(cmndOutcome).isProblematic():
+                    return failed(cmndOutcome)
+        else:
+            return b_io.eh.problem_usageError_wOp(cmndOutcome, f"materializer={materializer}: no variant for realm {realm}")
 
-        # bposActivation().pyCmnd()
+        return cmndOutcome.set(opResults=realm)
 
-        roPerfSapCreate().pyCmnd()
-
-        return cmndOutcome
-
-
-####+BEGIN: b:py3:cs:cmnd/classHead :cmndName "bposActivation" :comment "" :extent "verify" :ro "cli" :parsMand "" :parsOpt "" :argsMin 0 :argsMax 0 :pyInv ""
+####+BEGIN: b:py3:cs:cmnd/classHead :cmndName "roPerfSapCreate" :comment "" :extent "verify" :ro "cli" :parsMand "" :parsOpt "materializer" :argsMin 0 :argsMax 0 :pyInv ""
 """ #+begin_org
-*  _[[elisp:(blee:menu-sel:outline:popupMenu)][±]]_ _[[elisp:(blee:menu-sel:navigation:popupMenu)][Ξ]]_ [[elisp:(outline-show-branches+toggle)][|=]] [[elisp:(bx:orgm:indirectBufOther)][|>]] *[[elisp:(blee:ppmm:org-mode-toggle)][|N]]*  CmndSvc-   [[elisp:(outline-show-subtree+toggle)][||]] <<bposActivation>>  =verify= ro=cli   [[elisp:(org-cycle)][| ]]
-#+end_org """
-class bposActivation(cs.Cmnd):
-    cmndParamsMandatory = [ ]
-    cmndParamsOptional = [ ]
-    cmndArgsLen = {'Min': 0, 'Max': 0,}
-
-    @cs.track(fnLoc=True, fnEntry=True, fnExit=True)
-    def cmnd(self,
-             rtInv: cs.RtInvoker,
-             cmndOutcome: b.op.Outcome,
-    ) -> b.op.Outcome:
-
-        failed = b_io.eh.badOutcome
-        callParamsDict = {}
-        if self.invocationValidate(rtInv, cmndOutcome, callParamsDict, None).isProblematic():
-            return failed(cmndOutcome)
-####+END:
-        if self.cmndDocStr(f""" #+begin_org
-** [[elisp:(org-cycle)][| *CmndDesc:* | ]]  A starting point command.
-        #+end_org """): return(cmndOutcome)
-
-        self.captureRunStr(""" #+begin_org
-#+begin_src sh :results output :session shared
-  siteRegistrars-assemble.cs -i bposActivation
-#+end_src
-#+RESULTS:
-: ** cmnd= echo facter does not require any bpoActivation.
-: facter does not require any bpoActivation.
-: Cmnd -- No Results
-        #+end_org """)
-
-        if b.subProc.WOpW(invedBy=self, log=1).bash(
-                f"""echo facter does not require any bpoActivation.""",
-        ).isProblematic():  return(b_io.eh.badOutcome(cmndOutcome))
-
-        return cmndOutcome
-
-####+BEGIN: b:py3:cs:cmnd/classHead :cmndName "roPerfSapCreate" :comment "" :extent "verify" :ro "cli" :parsMand "" :parsOpt "" :argsMin 0 :argsMax 0 :pyInv ""
-""" #+begin_org
-*  _[[elisp:(blee:menu-sel:outline:popupMenu)][±]]_ _[[elisp:(blee:menu-sel:navigation:popupMenu)][Ξ]]_ [[elisp:(outline-show-branches+toggle)][|=]] [[elisp:(bx:orgm:indirectBufOther)][|>]] *[[elisp:(blee:ppmm:org-mode-toggle)][|N]]*  CmndSvc-   [[elisp:(outline-show-subtree+toggle)][||]] <<roPerfSapCreate>>  =verify= ro=cli   [[elisp:(org-cycle)][| ]]
+*  _[[elisp:(blee:menu-sel:outline:popupMenu)][±]]_ _[[elisp:(blee:menu-sel:navigation:popupMenu)][Ξ]]_ [[elisp:(outline-show-branches+toggle)][|=]] [[elisp:(bx:orgm:indirectBufOther)][|>]] *[[elisp:(blee:ppmm:org-mode-toggle)][|N]]*  CmndSvc-   [[elisp:(outline-show-subtree+toggle)][||]] <<roPerfSapCreate>>  =verify= parsOpt=materializer ro=cli   [[elisp:(org-cycle)][| ]]
 #+end_org """
 class roPerfSapCreate(cs.Cmnd):
     cmndParamsMandatory = [ ]
+    cmndParamsOptional = [ 'materializer', ]
+    cmndArgsLen = {'Min': 0, 'Max': 0,}
+
+    @cs.track(fnLoc=True, fnEntry=True, fnExit=True)
+    def cmnd(self,
+             rtInv: cs.RtInvoker,
+             cmndOutcome: b.op.Outcome,
+             materializer: typing.Optional[str]=None,  # Cs Optional Param
+    ) -> b.op.Outcome:
+
+        failed = b_io.eh.badOutcome
+        callParamsDict = {'materializer': materializer, }
+        if self.invocationValidate(rtInv, cmndOutcome, callParamsDict, None).isProblematic():
+            return failed(cmndOutcome)
+        materializer = csParam.mappedValue('materializer', materializer)
+####+END:
+        if self.cmndDocStr(f""" #+begin_org
+** [[elisp:(org-cycle)][| *CmndDesc:* | ]]  The performer's SAP, bound as cbaMaterializer.rpycPerfBinding says.
+        #+end_org """): return(cmndOutcome)
+
+        try:
+            perfIpAddr, accessControl = cbaMaterializer.rpycPerfBinding(materializer)
+        except ValueError as exc:
+            return b_io.eh.problem_usageError_wOp(cmndOutcome, str(exc))
+
+        if b.subProc.WOpW(invedBy=self, log=1).bash(
+                f"""svcPerfSiteRegistrars.cs --svcName="svcSiteRegistrars" --perfName="me" --rosmu="svcPerfSiteRegistrars.cs" """
+                f"""--perfIpAddr="{perfIpAddr}" --accessControl="{accessControl}"  -i ro_sapCreate""",
+        ).isProblematic():  return(b_io.eh.badOutcome(cmndOutcome))
+
+        return cmndOutcome.set(opResults=(perfIpAddr, accessControl))
+
+####+BEGIN: b:py3:cs:cmnd/classHead :cmndName "roInvSapCreate" :comment "" :extent "verify" :ro "cli" :parsMand "" :parsOpt "" :argsMin 0 :argsMax 0 :pyInv ""
+""" #+begin_org
+*  _[[elisp:(blee:menu-sel:outline:popupMenu)][±]]_ _[[elisp:(blee:menu-sel:navigation:popupMenu)][Ξ]]_ [[elisp:(outline-show-branches+toggle)][|=]] [[elisp:(bx:orgm:indirectBufOther)][|>]] *[[elisp:(blee:ppmm:org-mode-toggle)][|N]]*  CmndSvc-   [[elisp:(outline-show-subtree+toggle)][||]] <<roInvSapCreate>>  =verify= ro=cli   [[elisp:(org-cycle)][| ]]
+#+end_org """
+class roInvSapCreate(cs.Cmnd):
+    cmndParamsMandatory = [ ]
     cmndParamsOptional = [ ]
     cmndArgsLen = {'Min': 0, 'Max': 0,}
 
@@ -280,35 +291,127 @@ class roPerfSapCreate(cs.Cmnd):
             return failed(cmndOutcome)
 ####+END:
         if self.cmndDocStr(f""" #+begin_org
-** [[elisp:(org-cycle)][| *CmndDesc:* | ]]  A starting point command.
+** [[elisp:(org-cycle)][| *CmndDesc:* | ]]  The invokers' SAP (box and container share it), at the registrar's address from
+the site's registrars/*/inv.fps: on Generic-Public, bro_rawBisosSite's localhost.
         #+end_org """): return(cmndOutcome)
 
-        self.captureRunStr(""" #+begin_org
-#+begin_src sh :results output :session shared
-  siteRegistrars-assemble.cs -i roPerfSapCreate
-#+end_src
-#+RESULTS:
-#+begin_example
-,** cmnd= roPerf-facter.cs --svcName="svcFacter" --perfName="me" --rosmu="roPerf-facter.cs"  -i perf_sapCreate
-FileParam.writeTo path=/bisos/var/cs/ro/sap/roPerf-facter.cs/me/svcFacter/rpyc/perfIpAddr/value value=localhost
-FileParam.writeTo path=/bisos/var/cs/ro/sap/roPerf-facter.cs/me/svcFacter/rpyc/svcName/value value=svcFacter
-FileParam.writeTo path=/bisos/var/cs/ro/sap/roPerf-facter.cs/me/svcFacter/rpyc/perfPortNu/value value=22222004
-FileParam.writeTo path=/bisos/var/cs/ro/sap/roPerf-facter.cs/me/svcFacter/rpyc/accessControl/value value=placeholder
-FileParam.writeTo path=/bisos/var/cs/ro/sap/roPerf-facter.cs/me/svcFacter/rpyc/rosmuControl/value value=bisos
-FileParam.writeTo path=/bisos/var/cs/ro/sap/roPerf-facter.cs/me/svcFacter/rpyc/perfName/value value=me
-FileParam.writeTo path=/bisos/var/cs/ro/sap/roPerf-facter.cs/me/svcFacter/rpyc/perfModel/value value=rpyc
-FileParam.writeTo path=/bisos/var/cs/ro/sap/roPerf-facter.cs/me/svcFacter/rpyc/rosmu/value value=roPerf-facter.cs
-FileParam.writeTo path=/bisos/var/cs/ro/sap/roPerf-facter.cs/me/svcFacter/rpyc/rosmuSel/value value=default
-/bisos/var/cs/ro/sap/roPerf-facter.cs/me/svcFacter/rpyc
-Cmnd -- No Results
-#+end_example
-        #+end_org """)
-
         if b.subProc.WOpW(invedBy=self, log=1).bash(
-                f"""roPerf-facter.cs --svcName="svcFacter" --perfName="me" --rosmu="roPerf-facter.cs"  -i perf_sapCreate""",
+                f"""svcInvSiteRegContainer.cs --perfName="svcSiteRegistrars"  -i reg_sapCreateContainer""",
         ).isProblematic():  return(b_io.eh.badOutcome(cmndOutcome))
 
-        return cmndOutcome
+        return cmndOutcome.set(opResults=None)
+
+####+BEGIN: b:py3:cs:cmnd/classHead :cmndName "selfRegister" :comment "" :extent "verify" :ro "cli" :parsMand "" :parsOpt "" :argsMin 0 :argsMax 0 :pyInv ""
+""" #+begin_org
+*  _[[elisp:(blee:menu-sel:outline:popupMenu)][±]]_ _[[elisp:(blee:menu-sel:navigation:popupMenu)][Ξ]]_ [[elisp:(outline-show-branches+toggle)][|=]] [[elisp:(bx:orgm:indirectBufOther)][|>]] *[[elisp:(blee:ppmm:org-mode-toggle)][|N]]*  CmndSvc-   [[elisp:(outline-show-subtree+toggle)][||]] <<selfRegister>>  =verify= ro=cli   [[elisp:(org-cycle)][| ]]
+#+end_org """
+class selfRegister(cs.Cmnd):
+    cmndParamsMandatory = [ ]
+    cmndParamsOptional = [ ]
+    cmndArgsLen = {'Min': 0, 'Max': 0,}
+
+    @cs.track(fnLoc=True, fnEntry=True, fnExit=True)
+    def cmnd(self,
+             rtInv: cs.RtInvoker,
+             cmndOutcome: b.op.Outcome,
+    ) -> b.op.Outcome:
+
+        failed = b_io.eh.badOutcome
+        callParamsDict = {}
+        if self.invocationValidate(rtInv, cmndOutcome, callParamsDict, None).isProblematic():
+            return failed(cmndOutcome)
+####+END:
+        if self.cmndDocStr(f""" #+begin_org
+** [[elisp:(org-cycle)][| *CmndDesc:* | ]]  Register this box, then this container with the character of its Platform-BXO
+(model, abode, function), through the registrar. Registered already: noted, not repeated.
+        #+end_org """): return(cmndOutcome)
+
+        container = platformBxo.character()['container']
+        if b.subProc.WOpW(invedBy=self, log=1).bash(
+                f"""svcInvSiteRegBox.cs -i thisBox_assign""",
+        ).isProblematic():  return(b_io.eh.badOutcome(cmndOutcome))
+
+        if b.subProc.WOpW(invedBy=self, log=1).bash(
+                f"""svcInvSiteRegContainer.cs --model="{container['model']}" --abode="{container['abode']}" """
+                f"""--purpose="{container['function']}"  -i thisSys_assignContainer""",
+        ).isProblematic():  return(b_io.eh.badOutcome(cmndOutcome))
+
+        return cmndOutcome.set(opResults=None)
+
+####+BEGIN: b:py3:cs:cmnd/classHead :cmndName "verify" :comment "" :extent "verify" :ro "cli" :parsMand "" :parsOpt "materializer" :argsMin 0 :argsMax 0 :pyInv ""
+""" #+begin_org
+*  _[[elisp:(blee:menu-sel:outline:popupMenu)][±]]_ _[[elisp:(blee:menu-sel:navigation:popupMenu)][Ξ]]_ [[elisp:(outline-show-branches+toggle)][|=]] [[elisp:(bx:orgm:indirectBufOther)][|>]] *[[elisp:(blee:ppmm:org-mode-toggle)][|N]]*  CmndSvc-   [[elisp:(outline-show-subtree+toggle)][||]] <<verify>>  =verify= parsOpt=materializer ro=cli   [[elisp:(org-cycle)][| ]]
+#+end_org """
+class verify(cs.Cmnd):
+    cmndParamsMandatory = [ ]
+    cmndParamsOptional = [ 'materializer', ]
+    cmndArgsLen = {'Min': 0, 'Max': 0,}
+
+    @cs.track(fnLoc=True, fnEntry=True, fnExit=True)
+    def cmnd(self,
+             rtInv: cs.RtInvoker,
+             cmndOutcome: b.op.Outcome,
+             materializer: typing.Optional[str]=None,  # Cs Optional Param
+    ) -> b.op.Outcome:
+
+        failed = b_io.eh.badOutcome
+        callParamsDict = {'materializer': materializer, }
+        if self.invocationValidate(rtInv, cmndOutcome, callParamsDict, None).isProblematic():
+            return failed(cmndOutcome)
+        materializer = csParam.mappedValue('materializer', materializer)
+####+END:
+        if self.cmndDocStr(f""" #+begin_org
+** [[elisp:(org-cycle)][| *CmndDesc:* | ]]  Read-only. site: the unit siteRegistrars is active and listens only where its
+binding says. collective: the registrar answers the invoker; on Generic-Public this box and container are
+found. Last line: siteRegistrars verify: ok|fail.
+        #+end_org """): return(cmndOutcome)
+
+        import subprocess
+        import ipaddress
+        from bisos.banna import tcpPorts
+
+        def run(cmndStr):
+            return subprocess.run(cmndStr, shell=True, capture_output=True, text=True)
+
+        def lastLine(out):
+            lines = [each for each in out.strip().splitlines() if not each.startswith("ALERT:")]
+            return lines[-1] if lines else "no output"
+
+        realm = cbaMaterializer.realmOf(materializer)
+        checks = []
+        if realm == "site":
+            portNu = tcpPorts.tcpPortsAssignedList.tcpPortsList['svcSiteRegistrars'].portNu
+            isActive = run("systemctl is-active siteRegistrars").stdout.strip()
+            checks.append(("unit siteRegistrars active", isActive == "active", isActive))
+            try:
+                perfIpAddr, accessControl = cbaMaterializer.rpycPerfBinding(materializer)
+            except ValueError as exc:
+                perfIpAddr, accessControl = None, str(exc)
+            listening = run(f"ss -ltnH 'sport = :{portNu}'").stdout.split()
+            addrs = [each.rsplit(':', 1)[0].strip('[]') for each in listening if each.endswith(f":{portNu}")]
+            if accessControl == "loopback":
+                bound = bool(addrs) and all(ipaddress.ip_address(each).is_loopback for each in addrs)
+            else:
+                bound = bool(addrs) and all(each == perfIpAddr for each in addrs)
+            checks.append((f"performer at {perfIpAddr} ({accessControl}), port {portNu}", bound,
+                           " ".join(addrs) or "not listening"))
+        elif realm == "collective":
+            out = run("svcInvSiteRegBox.cs -i reg_box_list").stdout
+            checks.append(("registrar answers reg_box_list", out.strip().endswith("]"), lastLine(out)))
+            if platformBxo.character()['kind'] == "Generic-Public":
+                out = run("svcInvSiteRegBox.cs -i thisBox_findNu").stdout
+                checks.append(("this box is registered", lastLine(out) not in ("[]", "no output"), lastLine(out)))
+                out = run("svcInvSiteRegContainer.cs -i thisSys_locateBoxInAll").stdout
+                checks.append(("this container is registered", "containerNu" in lastLine(out), lastLine(out)))
+        else:
+            checks.append((f"materializer={materializer}", False, f"no variant for realm {realm}"))
+
+        for name, ok, detail in checks:
+            print(f"{'ok  ' if ok else 'FAIL'} {name}: {detail}")
+        allOk = all(ok for _, ok, _ in checks)
+        print(f"siteRegistrars verify: {'ok' if allOk else 'fail'}")
+
+        return cmndOutcome.set(opResults=allOk)
 
 ####+BEGIN: blee:bxPanel:foldingSection :outLevel 0 :sep nil :title "Main" :anchor ""  :extraInfo "Framework DBlock"
 """ #+begin_org
