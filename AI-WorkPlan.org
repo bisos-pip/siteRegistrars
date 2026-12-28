@@ -81,7 +81,8 @@ regression complete: the platform is its own site's registrar and registers itse
 
 * Stage 2 TODOs  -- In Progress
 ** +
-** TODO [#A] <<2.1>> siteRegistrars-cbs.pcs, two leaves, the dummy site (facter's 2.5) :aiAndMe:
+** DONE [#A] <<2.1>> siteRegistrars-cbs.pcs, two leaves, the dummy site (facter's 2.5) :aiAndMe:
+CLOSED: [2026-12-28 Mon 05:45]
 SCHEDULED: <2026-12-28 Mon>
 :PROPERTIES:
 :ORIGIN: Mohsen

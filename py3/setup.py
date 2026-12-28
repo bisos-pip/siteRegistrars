@@ -43,7 +43,7 @@ def longDescription():
 # b:py3:pypi:setup/version Arguments  :forSys t :forPyPi t :constant "666"
 ####+BEGIN: b:py3:pypi:setup/version :comment "Auto Detected"
 
-# ./pypiUploadVer DID NOT exist -- forPypiVersion=0.67 -- forLocalVersion=0.54 -- constant=NA
+# ./pypiUploadVer DID NOT exist -- forPypiVersion=0.68 -- forLocalVersion=0.54 -- constant=NA
 def pkgVersion():
         return '0.54'
 
@@ -52,7 +52,7 @@ def pkgVersion():
 # b:py3:pypi:setup/requires :extras ; :requirements "requirements.txt" (bring here requirements.txt)
 ####+BEGIN: b:py3:pypi:setup/requires :extras ()
 
-requires = [
+requires = [ 
 "bisos",
 "bisos.b",
 "bisos.banna",
@@ -70,33 +70,35 @@ requires = [
 "bisos.sbom",
 "bisos.sites",
 "setuptools==75.8.0",
+"wheel==0.38.4",
 ]
 ####+END:
 
 # b:py3:pypi:setup/scripts :comment
 ####+BEGIN: b:py3:pypi:setup/scripts :comment ""
 
-scripts = [
+scripts = [ 
+'bin/platformCharThis.cs',
 'bin/siteRegistrars-assemble.cs',
-'bin/siteRegistrars-cbs-is-ds-sysd.cs',
-'bin/siteRegistrars-roPerf-sysd.cs',
-'bin/siteRegistrars-sbom.cs',
+'bin/siteRegistrars-cbs.pcs',
+'bin/siteRegistrars-roPerf-sysd.pcs',
+'bin/siteRegistrars-sbom.pcs',
 'bin/siteRegistrars-site-fps.cs',
 'bin/svcInvSiteRegBox.cs',
 'bin/svcInvSiteRegContainer.cs',
 'bin/svcPerfSiteRegistrars.cs',
 'bin/svcSiteRegBox.cs',
 'bin/svcSiteRegContainer.cs',
-'bin/svcSiteRegistrars.cs',
 'bin/svcSiteRegNets.cs',
+'bin/svcSiteRegistrars.cs',
 ]
 ####+END:
 
 # b:py3:pypi:setup/dataFiles :comment
 ####+BEGIN: b:py3:pypi:setup/dataFiles :comment "Instead of ./MANIFEST.in or in pyproject.toml"
 
-data_files = [
-(' ',  ['lh-agpl3-LICENSE.txt', '_description.org', 'README.rst']),
+data_files = [ 
+('',  ['lh-agpl3-LICENSE.txt', '_description.org', 'README.rst']),
 ]
 ####+END:
 
