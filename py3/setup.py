@@ -43,7 +43,7 @@ def longDescription():
 # b:py3:pypi:setup/version Arguments  :forSys t :forPyPi t :constant "666"
 ####+BEGIN: b:py3:pypi:setup/version :comment "Auto Detected"
 
-# ./pypiUploadVer DID NOT exist -- forPypiVersion=0.69 -- forLocalVersion=0.54 -- constant=NA
+# ./pypiUploadVer DID NOT exist -- forPypiVersion=0.70 -- forLocalVersion=0.54 -- constant=NA
 def pkgVersion():
         return '0.54'
 
@@ -77,22 +77,22 @@ requires = [
 # b:py3:pypi:setup/scripts :comment
 ####+BEGIN: b:py3:pypi:setup/scripts :comment ""
 
-scripts = [ 
+scripts = [
 'bin/platformCharThis.cs',
-'bin/siteRegistrars-roPerf-sysd.pcs',
-'bin/siteRegistrars-sbom.pcs',
-'bin/siteRegistrars-site-fps.cs',
 'bin/siteRegistrarsInv-assemble.cs',
 'bin/siteRegistrarsInv-cbs.pcs',
 'bin/siteRegistrarsPerf-assemble.cs',
 'bin/siteRegistrarsPerf-cbs.pcs',
+'bin/siteRegistrars-roPerf-sysd.pcs',
+'bin/siteRegistrars-sbom.pcs',
+'bin/siteRegistrars-site-fps.cs',
 'bin/svcInvSiteRegBox.cs',
 'bin/svcInvSiteRegContainer.cs',
 'bin/svcPerfSiteRegistrars.cs',
 'bin/svcSiteRegBox.cs',
 'bin/svcSiteRegContainer.cs',
-'bin/svcSiteRegNets.cs',
 'bin/svcSiteRegistrars.cs',
+'bin/svcSiteRegNets.cs',
 ]
 ####+END:
 
