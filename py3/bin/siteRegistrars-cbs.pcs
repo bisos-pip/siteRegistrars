@@ -1,0 +1,45 @@
+#!/usr/bin/env python
+
+####+BEGIN: b:prog:file/particulars :authors ("./inserts/authors-mb.org")
+""" #+begin_org
+* *[[elisp:(org-cycle)][| Particulars |]]* :: This File, Authors, version
+** This File: /bisos/git/auth/bxRepos/bisos-pip/siteRegistrars/py3/bin/siteRegistrars-cbs.pcs
+** File True Name: /bisos/git/auth/bxRepos/bisos-pip/siteRegistrars/py3/bin/siteRegistrars-cbs.pcs
+** Authors: Mohsen BANAN, http://mohsen.banan.1.byname.net/contact
+#+end_org """
+####+END:
+
+""" #+begin_org
+* Panel::  [[file:/bisos/panels/bisos-apps/NOTYET/_nodeBase_/fullUsagePanel-en.org]]
+* Overview and Relevant Pointers
+siteRegistrars-cbs.pcs --- the CBS of the site registrars: one performer per site, invokers everywhere.
+cbs: Capability Bundle Specification  -- Based on a cba-sysd.cs seed
+Until 2026-12-28 named siteRegistrars-cbs-is-ds-sysd.cs (Independent Service, Dedicated BPOs, Site-BPO).
+Its variant is selected by the Materializer (the branch of the CBM tree that materializes it):
+  site       -- the performer: svcPerfSiteRegistrars.cs as the systemd unit siteRegistrars, its SAP
+  collective -- the invokers: their SAP, from the site's registrars/*/inv.fps; no unit
+sbom: siteRegistrars-sbom.pcs; assemble: siteRegistrars-assemble.cs; unit: siteRegistrars-roPerf-sysd.pcs.
+The CBM leaves (bro_rawBisos): sys/cbm/site/rpyc/siteRegistrars/, sys/cbm/collective/rpyc/siteRegistrars/.
+#+end_org """
+
+from bisos.capability import cba_sysd_seed
+from bisos.capability import cba_seed
+
+cba_seed.setup(
+    seedType="systemd",  # Extend using cba_sysd_seed.setup
+    loader=None,
+    sbom="siteRegistrars-sbom.pcs",
+    assemble="siteRegistrars-assemble.cs",
+    materialize=None,
+    materializers={"site": "systemd", "collective": "induct"},
+)
+
+sysdUnitsList = [
+    cba_sysd_seed.sysdUnit("siteRegistrars", "siteRegistrars-roPerf-sysd.pcs")
+]
+
+cba_sysd_seed.setup(
+    sysdUnitsList=sysdUnitsList,
+)
+
+cba_sysd_seed.plantWithWhich("cba-sysd.cs")

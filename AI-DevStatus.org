@@ -1,0 +1,67 @@
+#+title: Development Status & Continuation Handoff
+#+TAGS: me ai aiAndMe
+
+# Provenance (installed once by aiActivity.cs --- not regenerated):
+#   Date:      2026-12-26T00:28:02+00:00
+#   User:      bystar
+#   Templates: /bisos/apps/defaults/ai-templates
+#   Command:   /bisos/venv/py3/devbin/aiActivity.cs -i initiate --activity=bisos-pip
+
+####+BEGIN: b:ai:file/particulars
+* AI Working Context
+  Working Directory: /bisos/git/auth/bxRepos/bisos-pip/siteRegistrars
+  File: /bisos/git/auth/bxRepos/bisos-pip/siteRegistrars/AI-DevStatus.org
+  Activity: bisos-pip
+  Companion Docs: AI-WORKFLOW.org, AI-Activity.org, AI-DevStatus.org, README.org
+####+END:
+
+This file is a working-state handoff so development can continue on another
+machine (which has this repo but NOT the developer's =~=). It captures the
+architecture, what works, what is untested and the design decisions made so far.
+
+This file is maintained by Claude. Updates are typically triggered by the
+=/bx-status-update= slash command, after major interactions, or before a release.
+
+Note to a fresh Claude: this file is intentionally sparse at project start.
+Fill in the sections below when asked to update, following the structure provided.
+
+* Current State
+  2026-12-28: the CMDB over facter and siteRegistrars (NetBox in bisos.netbox) is planned centrally in
+  bisos-pip/cmdb AI-WorkPlan.org; its Stage 3 carries the rpyc site binding and the walk.
+  <2026-12-28 Mon> bisos.siteRegistrars is a capability in the shape of bisos.facter, selected by the
+  Materializer (AI-WorkPlan.org 2.1; decided in bisos-pip/facter's 2.5): one CBS, two CBM leaves. Tested on
+  Generic-Public, with the dummy site; not installed (=pypiProc.sh=), not released.
+
+* Architecture
+  - =py3/bin/siteRegistrars-cbs.pcs= :: the CBS: =materializers={"site": "systemd", "collective": "induct"}=,
+    sbom =siteRegistrars-sbom.pcs= (empty), assemble =siteRegistrars-assemble.cs=, unit =siteRegistrars=
+    (=siteRegistrars-roPerf-sysd.pcs=: =svcPerfSiteRegistrars.cs --svcName=svcSiteRegistrars -i csPerformer=).
+  - =py3/bin/svcPerfSiteRegistrars.cs= :: the performer (svcName =svcSiteRegistrars=, banna TCP 23004);
+    performs only =perfSiteRegBox= and =perfSiteRegContainer= (=cs.rpyc.perfCsuList=).
+  - =py3/bin/svcInvSiteRegBox.cs=, =svcInvSiteRegContainer.cs= :: the invokers; both use one SAP,
+    =/bisos/var/cs/ro/sap/svcInvSiteRegContainer.cs/svcSiteRegistrars/svcSiteRegistrars/rpyc=.
+  - The site (=/bisos/site=) :: =registrars/{box,container}/inv.fps= (the registrar's address),
+    =perf.fps= (the stores: a BPO id, or a path). Store layout: =boxes/<nu>=, =assign/<model>/<abode>/<purpose>/<nu>=.
+  - Leaves (bxObjects/bro_rawBisos) :: =sys/cbm/site/rpyc/siteRegistrars/= (performer),
+    =sys/cbm/collective/rpyc/siteRegistrars/= (invokers, and on Generic-Public =selfRegister=).
+
+* What Works
+  - On Generic-Public (dummy site =bro_rawBisosSite=, store =bro_rawBisosSiteRegistrars=): both leaves
+    materialize; the platform registers its box and container with its own registrar; =cbm_verify= ok on both.
+
+* What Is Untested
+  - A sited platform: a real site's =inv.fps= and BPO stores; the site leaf only on the registrar platform;
+    binding the site's network (=cbaMaterializer.rpycPerfBinding= refuses it: not implemented).
+  - The installed copies (=pypiProc.sh -i pkgReInstall= first); the CBM walk (no =rpyc=/=site= branch in it yet).
+
+* Key Design Decisions
+  - One CBS, two leaves: the Materializer selects performer (=site=) or invokers (=collective=) (Mohsen,
+    2026-12-28; term in the modelAndTerminology panel, Materializer).
+  - Generic-Public regression is complete: a dummy site and a bro_ store whose updates git ignores (Mohsen).
+  - Registration of a sited platform belongs to its Reg-Platform stage, not to this CBS: =selfRegister= runs
+    from the CBS only on Generic-Public.
+  - The =-roPerf= / =-roInv= renames are deferred: the names are in code and in SAP paths on other hosts.
+
+# Local Variables:
+# eval: (setq-local toc-org-max-depth 4)
+# End:

@@ -52,7 +52,7 @@ def pkgVersion():
 # b:py3:pypi:setup/requires :extras ; :requirements "requirements.txt" (bring here requirements.txt)
 ####+BEGIN: b:py3:pypi:setup/requires :extras ()
 
-requires = [
+requires = [ 
 "bisos",
 "bisos.b",
 "bisos.banna",
@@ -77,19 +77,20 @@ requires = [
 # b:py3:pypi:setup/scripts :comment
 ####+BEGIN: b:py3:pypi:setup/scripts :comment ""
 
-scripts = [
+scripts = [ 
+'bin/platformCharThis.cs',
 'bin/siteRegistrars-assemble.cs',
-'bin/siteRegistrars-cbs-is-ds-sysd.cs',
-'bin/siteRegistrars-roPerf-sysd.cs',
-'bin/siteRegistrars-sbom.cs',
+'bin/siteRegistrars-cbs.pcs',
+'bin/siteRegistrars-roPerf-sysd.pcs',
+'bin/siteRegistrars-sbom.pcs',
 'bin/siteRegistrars-site-fps.cs',
 'bin/svcInvSiteRegBox.cs',
 'bin/svcInvSiteRegContainer.cs',
 'bin/svcPerfSiteRegistrars.cs',
 'bin/svcSiteRegBox.cs',
 'bin/svcSiteRegContainer.cs',
-'bin/svcSiteRegistrars.cs',
 'bin/svcSiteRegNets.cs',
+'bin/svcSiteRegistrars.cs',
 ]
 ####+END:
 
