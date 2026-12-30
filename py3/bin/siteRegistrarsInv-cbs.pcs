@@ -1,0 +1,36 @@
+#!/usr/bin/env python
+
+####+BEGIN: b:prog:file/particulars :authors ("./inserts/authors-mb.org")
+""" #+begin_org
+* *[[elisp:(org-cycle)][| Particulars |]]* :: This File, Authors, version
+** This File: /bisos/git/bxRepos/bisos-pip/siteRegistrars/py3/bin/siteRegistrarsInv-cbs.pcs
+** File True Name: /bisos/git/auth/bxRepos/bisos-pip/siteRegistrars/py3/bin/siteRegistrarsInv-cbs.pcs
+** Authors: Mohsen BANAN, http://mohsen.banan.1.byname.net/contact
+#+end_org """
+####+END:
+
+""" #+begin_org
+* Panel::  [[file:/bisos/panels/bisos-apps/NOTYET/_nodeBase_/fullUsagePanel-en.org]]
+* Overview and Relevant Pointers
+siteRegistrarsInv-cbs.pcs --- the CBS of siteRegistrarsInv: the site registrar's invokers, on every platform.
+cbs: Capability Bundle Specification  -- Based on a cba-sysd.cs seed, of type induct (no unit)
+No sbom (the invokers come with bisos.siteRegistrars); assemble: siteRegistrarsInv-assemble.cs (the
+invokers' SAP from the site's registrars/*/inv.fps; on Generic-Public, this platform's registration).
+Materializers: collective only. The CBM leaf (bro_rawBisos): sys/cbm/collective/rpyc/siteRegistrarsInv/,
+walked after the site's performer (site/rpyc/siteRegistrarsPerf). Until 2026-12-30 one
+siteRegistrars-cbs.pcs did both, by Materializer.
+#+end_org """
+
+from bisos.capability import cba_sysd_seed
+from bisos.capability import cba_seed
+
+cba_seed.setup(
+    seedType="induct",  # no units: cbs_materialize runs the assemble only
+    loader=None,
+    sbom=None,
+    assemble="siteRegistrarsInv-assemble.cs",
+    materialize=None,
+    materializers={"collective": "induct"},
+)
+
+cba_sysd_seed.plantWithWhich("cba-sysd.cs")

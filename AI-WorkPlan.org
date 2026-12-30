@@ -81,6 +81,32 @@ regression complete: the platform is its own site's registrar and registers itse
 
 * Stage 2 TODOs  -- In Progress
 ** +
+** TODO [#A] <<2.2>> Perf and Inv: two CBSs, two assembles, two leaves :aiAndMe:
+SCHEDULED: <2026-12-30 Wed>
+:PROPERTIES:
+:ORIGIN: Mohsen
+:REPO: this, bisos-pip/facter, bxObjects/bro_rawBisos, bxGenesis/start, bxObjects/aiTemplates-DE
+:FOUND: <2026-12-30 Wed>
+:END:
+The two leaves were both named siteRegistrars (the same CBS, by Materializer). Decided with Mohsen: name them
+siteRegistrarsPerf and siteRegistrarsInv, the BISOS convention, and give each its own CBS and assemble
+(siteRegistrarsPerf-assemble.cs, siteRegistrarsInv-assemble.cs); facter the same (facter's 2.9).
+----- AI Results: ------
+<2026-12-30 Wed> (from a bisos-pip/av session)
+- =py3/bin/=: =siteRegistrarsPerf-cbs.pcs= (systemd, =materializers={"site": "systemd"}=, the unit) and
+  =siteRegistrarsPerf-assemble.cs= (=roPerfSapCreate=, =fullUpdate=, =verify=: the unit and its binding);
+  =siteRegistrarsInv-cbs.pcs= (induct, no sbom, =materializers={"collective": "induct"}=) and
+  =siteRegistrarsInv-assemble.cs= (=roInvSapCreate=, =selfRegister=, =fullUpdate=, =verify=: the registrar
+  answers, this box and container found). Derived from =siteRegistrars-cbs.pcs= and =siteRegistrars-assemble.cs=,
+  which are removed. Particulars and csInfo regenerated in Blee; =setup.py= scripts regenerated.
+- bro_rawBisos: =site/rpyc/siteRegistrarsPerf/=, =collective/rpyc/siteRegistrarsInv/= (renamed), each with
+  =cbmBootstrap-sbom.pcs= (=pp("bisos.siteRegistrars")=) and basename =cbsSpec=; the two branches' order; the
+  host's =/bisos/var/cbm/= records moved to the new leaf paths.
+Tested here (the clone's =py3/bin= first on PATH): both verifies ok (=siteRegistrarsPerf verify: ok=,
+=siteRegistrarsInv verify: ok=); =cbs_qualify=: Perf ok from site, disqualified from collective, Inv the
+reverse; =cbm_verify= at both leaves ok; =fto_treeList= of both branches lists them.
+Not done: =fullUpdate= and a materialization (they write SAPs and the registration); the reinstall
+(=pypiProc.sh -i pkgReInstall=) that puts the new names on PATH; a release, which the leaves' bootstraps need.
 ** DONE [#A] <<2.1>> siteRegistrars-cbs.pcs, two leaves, the dummy site (facter's 2.5) :aiAndMe:
 CLOSED: [2026-12-28 Mon 05:45]
 SCHEDULED: <2026-12-28 Mon>

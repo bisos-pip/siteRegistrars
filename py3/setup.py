@@ -77,20 +77,22 @@ requires = [
 # b:py3:pypi:setup/scripts :comment
 ####+BEGIN: b:py3:pypi:setup/scripts :comment ""
 
-scripts = [
+scripts = [ 
 'bin/platformCharThis.cs',
-'bin/siteRegistrars-assemble.cs',
-'bin/siteRegistrars-cbs.pcs',
 'bin/siteRegistrars-roPerf-sysd.pcs',
 'bin/siteRegistrars-sbom.pcs',
 'bin/siteRegistrars-site-fps.cs',
+'bin/siteRegistrarsInv-assemble.cs',
+'bin/siteRegistrarsInv-cbs.pcs',
+'bin/siteRegistrarsPerf-assemble.cs',
+'bin/siteRegistrarsPerf-cbs.pcs',
 'bin/svcInvSiteRegBox.cs',
 'bin/svcInvSiteRegContainer.cs',
 'bin/svcPerfSiteRegistrars.cs',
 'bin/svcSiteRegBox.cs',
 'bin/svcSiteRegContainer.cs',
-'bin/svcSiteRegistrars.cs',
 'bin/svcSiteRegNets.cs',
+'bin/svcSiteRegistrars.cs',
 ]
 ####+END:
 

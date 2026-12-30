@@ -26,6 +26,12 @@ Note to a fresh Claude: this file is intentionally sparse at project start.
 Fill in the sections below when asked to update, following the structure provided.
 
 * Current State
+  <2026-12-30 Wed> (from a bisos-pip/av session; AI-WorkPlan.org 2.2; not released) Perf and Inv are two
+  capabilities (Mohsen): =siteRegistrarsPerf-cbs.pcs= / =siteRegistrarsPerf-assemble.cs= (the performer,
+  materializer =site= only) and =siteRegistrarsInv-cbs.pcs= / =siteRegistrarsInv-assemble.cs= (the invokers and
+  =selfRegister=, =induct=, materializer =collective= only), in place of one CBS selected by the Materializer.
+  The leaves are =site/rpyc/siteRegistrarsPerf/= and =collective/rpyc/siteRegistrarsInv/=, with bootstraps
+  (=pp("bisos.siteRegistrars")=): they need a release carrying the new files.
   2026-12-28: the CMDB over facter and siteRegistrars (NetBox in bisos.netbox) is planned centrally in
   bisos-pip/cmdb AI-WorkPlan.org; its Stage 3 carries the rpyc site binding and the walk.
   <2026-12-28 Mon> bisos.siteRegistrars is a capability in the shape of bisos.facter, selected by the
@@ -33,17 +39,21 @@ Fill in the sections below when asked to update, following the structure provide
   Generic-Public, with the dummy site; not installed (=pypiProc.sh=), not released.
 
 * Architecture
-  - =py3/bin/siteRegistrars-cbs.pcs= :: the CBS: =materializers={"site": "systemd", "collective": "induct"}=,
-    sbom =siteRegistrars-sbom.pcs= (empty), assemble =siteRegistrars-assemble.cs=, unit =siteRegistrars=
-    (=siteRegistrars-roPerf-sysd.pcs=: =svcPerfSiteRegistrars.cs --svcName=svcSiteRegistrars -i csPerformer=).
+  - =py3/bin/siteRegistrarsPerf-cbs.pcs= :: the performer's CBS: =materializers={"site": "systemd"}=, sbom
+    =siteRegistrars-sbom.pcs= (empty), assemble =siteRegistrarsPerf-assemble.cs= (=roPerfSapCreate=, bound by
+    =cbaMaterializer.rpycPerfBinding=), unit =siteRegistrars= (=siteRegistrars-roPerf-sysd.pcs=:
+    =svcPerfSiteRegistrars.cs --svcName=svcSiteRegistrars -i csPerformer=).
+  - =py3/bin/siteRegistrarsInv-cbs.pcs= :: the invokers' CBS: =induct=, =materializers={"collective": "induct"}=,
+    no sbom, assemble =siteRegistrarsInv-assemble.cs= (=roInvSapCreate=; on Generic-Public =selfRegister=).
   - =py3/bin/svcPerfSiteRegistrars.cs= :: the performer (svcName =svcSiteRegistrars=, banna TCP 23004);
     performs only =perfSiteRegBox= and =perfSiteRegContainer= (=cs.rpyc.perfCsuList=).
   - =py3/bin/svcInvSiteRegBox.cs=, =svcInvSiteRegContainer.cs= :: the invokers; both use one SAP,
     =/bisos/var/cs/ro/sap/svcInvSiteRegContainer.cs/svcSiteRegistrars/svcSiteRegistrars/rpyc=.
   - The site (=/bisos/site=) :: =registrars/{box,container}/inv.fps= (the registrar's address),
     =perf.fps= (the stores: a BPO id, or a path). Store layout: =boxes/<nu>=, =assign/<model>/<abode>/<purpose>/<nu>=.
-  - Leaves (bxObjects/bro_rawBisos) :: =sys/cbm/site/rpyc/siteRegistrars/= (performer),
-    =sys/cbm/collective/rpyc/siteRegistrars/= (invokers, and on Generic-Public =selfRegister=).
+  - Leaves (bxObjects/bro_rawBisos) :: =sys/cbm/site/rpyc/siteRegistrarsPerf/= (performer),
+    =sys/cbm/collective/rpyc/siteRegistrarsInv/= (invokers, and on Generic-Public =selfRegister=); each has a
+    =cbmBootstrap-sbom.pcs= and a basename =cbsSpec=. Until 2026-12-30 both were named =siteRegistrars=.
 
 * What Works
   - On Generic-Public (dummy site =bro_rawBisosSite=, store =bro_rawBisosSiteRegistrars=): both leaves
